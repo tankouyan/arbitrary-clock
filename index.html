@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>任意时钟</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="daily-illustration" id="dailyIllustration" aria-hidden="true"></div>
+    <main class="app">
+      <div class="time-readout" id="timeReadout">--:--:--</div>
+      <section class="clock-panel" aria-label="任意时钟">
+        <div class="clock" id="clock">
+          <svg class="time-zone" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <linearGradient id="nightRingGradient" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0%" stop-color="#141d3f" stop-opacity="0.74" />
+                <stop offset="55%" stop-color="#4f4269" stop-opacity="0.54" />
+                <stop offset="100%" stop-color="#1f5d66" stop-opacity="0.48" />
+              </linearGradient>
+            </defs>
+            <path class="time-zone-halo" id="timeZoneHalo"></path>
+            <path class="time-zone-fill" id="timeZoneFill"></path>
+            <path class="time-zone-edge" id="timeZoneEdge"></path>
+          </svg>
+          <div class="dial-ring"></div>
+          <div class="hand hour-hand" id="hourHand"></div>
+          <div class="hand second-hand" id="secondHand"></div>
+          <div class="pin"></div>
+        </div>
+      </section>
+
+      <aside class="controls" aria-label="刻度设置">
+        <div class="control-row">
+          <label for="dialStyle">表盘风格</label>
+          <select id="dialStyle"></select>
+        </div>
+
+        <div class="control-row">
+          <label for="startHour">起点</label>
+          <select id="startHour"></select>
+        </div>
+
+        <div class="control-row">
+          <label for="endHour">终点</label>
+          <select id="endHour"></select>
+        </div>
+
+        <div class="control-row range-row">
+          <div class="range-head">
+            <label for="spanRange">视觉跨度</label>
+            <output id="spanOutput" for="spanRange">120°</output>
+          </div>
+          <input id="spanRange" type="range" min="16" max="328" step="1" value="120" />
+        </div>
+
+        <div class="control-row range-row">
+          <div class="range-head">
+            <label for="minGapRange">最小间距</label>
+            <output id="minGapOutput" for="minGapRange">4°</output>
+          </div>
+          <input id="minGapRange" type="range" min="2" max="12" step="1" value="4" />
+        </div>
+
+        <button class="reset-button" id="resetButton" type="button">重置</button>
+      </aside>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
